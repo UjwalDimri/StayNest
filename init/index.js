@@ -20,4 +20,4 @@ const initDB = async () => {
     console.log("Data was Intialized");
 }
 
-initDB();
+initDB();  
