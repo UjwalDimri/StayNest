@@ -15,7 +15,10 @@ const listingSchema = new Schema ({
             ? "https://images.unsplash.com/photo-1783962211635-ef0af72c7759?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
             : v   //ternary operator id string is empty
     },
-    price: Number,
+    price: {
+    type: Number,
+    required: true
+ },
     location: String,
     country: String,
 });
