@@ -33,6 +33,7 @@ router.post("/",
     wrapAsync(async(req,res) => {
     const newListing =  new Listing(req.body.listing);
     await newListing.save();
+    req.flash("success","new Listing Added!");
     res.redirect("/listings");
    })
 );
@@ -41,7 +42,15 @@ router.post("/",
 router.get("/:id/edit",wrapAsync( async (req,res) => {
      let {id} = req.params;
     const listing = await Listing.findById(id);
+    req.flash("success","Listing Edited!");
+     if(!listing){
+        req.flash("error","Listing Does'nt Exist !!");
+        res.redirect("/listings");
+    }
+    else{
     res.render("listings/edit.ejs",{listing});
+    }
+
 }));
 //Update Route
 
@@ -50,6 +59,7 @@ router.put("/:id",
     wrapAsync(async(req,res) =>{
     let {id} = req.params;
     await Listing.findByIdAndUpdate(id,{...req.body.listing});
+    req.flash("success","Listing Updated!");
     res.redirect(`/listings/${id}`);
 }));
 //Delete Route 
@@ -57,13 +67,20 @@ router.delete("/:id",wrapAsync(async (req,res) => {
    let {id} = req.params;
    let deletedListing = await Listing.findByIdAndDelete(id);
    console.log(deletedListing);
+   req.flash("success","Listing Deleted!");
    res.redirect("/listings");
 }));
 //Show Route
 router.get("/:id",wrapAsync(async(req,res) => {
     let {id} = req.params;
     const listing = await Listing.findById(id).populate("reviews");
+    if(!listing){
+        req.flash("error","Listing Does'nt Exist !!");
+        res.redirect("/listings");
+    }
+    else{
     res.render("listings/show.ejs",{listing});
+    }
 }));
 
 
